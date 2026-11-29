@@ -12,10 +12,10 @@ window.__OC_CONFIG_FALLBACK__ = {
     "manual_smart": "https://github.com/ginsonko/omnicreator/blob/main/docs/%E7%AC%AC%E4%B8%89%E6%96%B9%E6%99%BA%E8%83%BD%E8%B7%AF%E7%94%B1%E7%AB%99%E7%82%B9%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C.md"
   },
   "release": {
-    "version": "0.7.3",
+    "version": "0.7.4",
     "channel": "内测版",
-    "date": "2026-11-28",
-    "release_page": "https://github.com/ginsonko/omnicreator/releases/tag/v0.7.3",
+    "date": "2026-11-29",
+    "release_page": "https://github.com/ginsonko/omnicreator/releases/tag/v0.7.4",
     "mirror_note": "",
     "assets": {
       "win_setup": {
@@ -23,48 +23,48 @@ window.__OC_CONFIG_FALLBACK__ = {
         "note": "推荐。桌面快捷方式与开始菜单，网站「一键导入」可直接唤起软件，有新版本时在软件里点「立即更新」即可。",
         "os": "windows",
         "arch": "x64",
-        "file": "OmniCreator-Neutral-0.7.3-Setup.exe",
-        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.3/OmniCreator-Neutral-0.7.3-Setup.exe",
+        "file": "OmniCreator-Neutral-0.7.4-Setup.exe",
+        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.4/OmniCreator-Neutral-0.7.4-Setup.exe",
         "mirror": "",
-        "size": "599.6 MB",
-        "bytes": 628678415,
-        "sha256": "4a2423913d98e29dae9b13c30009ee8db3c48cc3ef1599e6de220991dd7dce33"
+        "size": "607.0 MB",
+        "bytes": 636517283,
+        "sha256": "b3f771ea085a69406cee4191378d3b60f09ad4c48ee6e7b558ef3f1d0cc70044"
       },
       "win_portable": {
         "label": "Windows 免安装版",
         "note": "不想安装时用。放在任意文件夹或 U 盘，双击即用；第一次启动要先解压，会稍慢。",
         "os": "windows",
         "arch": "x64",
-        "file": "OmniCreator-Neutral-0.7.3-Portable.exe",
-        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.3/OmniCreator-Neutral-0.7.3-Portable.exe",
+        "file": "OmniCreator-Neutral-0.7.4-Portable.exe",
+        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.4/OmniCreator-Neutral-0.7.4-Portable.exe",
         "mirror": "",
-        "size": "457.2 MB",
-        "bytes": 479451786,
-        "sha256": "5c8f67b099da601bda9310ebd57ff4f9ac5649067f7831133c0ed5c075aae0aa"
+        "size": "464.3 MB",
+        "bytes": 486866164,
+        "sha256": "4aafa49738844feb4424b38add074de1d71400498d46e680d9302bf8e1836339"
       },
       "mac_arm64": {
         "label": "macOS Apple 芯片版",
         "note": "M1 / M2 / M3 / M4 等 Apple 芯片的 Mac，需要 macOS 13 及以上。第一次打开要手动放行，见下方「Mac 首次打开」。",
         "os": "mac",
         "arch": "arm64",
-        "file": "OmniCreator-Neutral-0.7.3-mac-arm64.dmg",
-        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.3/OmniCreator-Neutral-0.7.3-mac-arm64.dmg",
+        "file": "OmniCreator-Neutral-0.7.4-mac-arm64.dmg",
+        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.4/OmniCreator-Neutral-0.7.4-mac-arm64.dmg",
         "mirror": "",
-        "size": "507.5 MB",
-        "bytes": 532199666,
-        "sha256": "d542eaf6958d13947b2cccd3dccb1be2181a66bd9b66b8186a1e95ab81572887"
+        "size": "515.8 MB",
+        "bytes": 540806153,
+        "sha256": "4f5efac4dae49504d8ef9dc892bd1f3574e6f149733f2bcdd572965def59091b"
       },
       "mac_x64": {
         "label": "macOS Intel 版",
         "note": "使用 Intel 处理器的 Mac，需要 macOS 13 及以上。第一次打开要手动放行，见下方「Mac 首次打开」。",
         "os": "mac",
         "arch": "x64",
-        "file": "OmniCreator-Neutral-0.7.3-mac-x64.dmg",
-        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.3/OmniCreator-Neutral-0.7.3-mac-x64.dmg",
+        "file": "OmniCreator-Neutral-0.7.4-mac-x64.dmg",
+        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.4/OmniCreator-Neutral-0.7.4-mac-x64.dmg",
         "mirror": "",
-        "size": "472.9 MB",
-        "bytes": 495834220,
-        "sha256": "1fe0a7951edad20874c9a3bbca824a5b6758c1cf60df174e55b852232650adde"
+        "size": "481.2 MB",
+        "bytes": 504560243,
+        "sha256": "025928d71568681b3e72b62e61c03461ac3cdc354b7b5d9fb4eac74f4fe5c136"
       }
     }
   },

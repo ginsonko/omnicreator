@@ -129,7 +129,7 @@ function checkLinks() {
   const manifest = path.join(SITE, 'site.webmanifest');
   if (fs.existsSync(manifest)) for (const i of JSON.parse(fs.readFileSync(manifest, 'utf8')).icons || []) check(manifest, i.src);
   const cfg = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
-  for (const v of cfg.videos || []) for (const p of [v.poster, v.poster_portrait]) if (p) check(CONFIG, p);
+  for (const v of cfg.videos || []) for (const p of [v.poster, v.poster_en, v.poster_portrait]) if (p) check(CONFIG, p);
   if (cfg.partner && cfg.partner.logo && !/^https?:/i.test(cfg.partner.logo)) check(CONFIG, cfg.partner.logo);
   if (!failures) ok(`${count} local references resolve`);
 }
@@ -194,7 +194,11 @@ export function validateConfig(cfg) {
       str(v.title, `${b}.title`);
       str(v.desc, `${b}.desc`, { required: false });
       str(v.poster, `${b}.poster`, { url: true });
+      str(v.poster_en, `${b}.poster_en`, { required: false, url: true });
       str(v.url, `${b}.url`, { required: false, url: true });
+      str(v.url_720p, `${b}.url_720p`, { required: false, url: true });
+      str(v.url_en, `${b}.url_en`, { required: false, url: true });
+      str(v.url_en_720p, `${b}.url_en_720p`, { required: false, url: true });
       str(v.embed, `${b}.embed`, { required: false, url: true });
       str(v.url_portrait, `${b}.url_portrait`, { required: false, url: true });
       str(v.poster_portrait, `${b}.poster_portrait`, { required: false, url: true });
@@ -228,6 +232,21 @@ export function validateConfig(cfg) {
     for (const k of ['name', 'contact', 'notice']) str(pa[k], `partner.${k}`, { required: false });
     for (const k of ['url', 'register_url', 'token_page_url', 'logo']) str(pa[k], `partner.${k}`, { required: false, url: true });
     if (pa.enabled && !pa.name) errs.push('partner.name is required when partner.enabled is true');
+  }
+  // 校验 v5 可选网盘与媒体外链映射表结构
+  if (cfg.media !== undefined) {
+    if (!cfg.media || typeof cfg.media !== 'object') errs.push('media must be an object');
+    else {
+      str(cfg.media.base, 'media.base', { required: false, url: true });
+      if (cfg.media.map !== undefined) {
+        if (!cfg.media.map || typeof cfg.media.map !== 'object') errs.push('media.map must be an object');
+        else {
+          for (const [mk, mv] of Object.entries(cfg.media.map)) {
+            str(mv, `media.map[${mk}]`, { required: true, url: true });
+          }
+        }
+      }
+    }
   }
   const todos = [];
   const scan = (o, p) => {
@@ -338,7 +357,22 @@ function findBrowser() {
   return c.find((p) => fs.existsSync(p));
 }
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webmanifest': 'application/manifest+json',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
+  '.glb': 'model/gltf-binary',
+  '.wasm': 'application/wasm',
+};
 function serve(dir) {
   return new Promise((resolve) => {
     const srv = http.createServer((req, res) => {
@@ -360,14 +394,22 @@ function serve(dir) {
 async function loadAllImages(page) {
   await page.evaluate(async () => {
     const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
-    for (let y = 0; y < document.body.scrollHeight; y += Math.max(300, window.innerHeight / 2)) {
-      window.scrollTo(0, y);
-      await sleep(60);
+    // 先将懒加载图片切换为 eager，并增加超时兜底，防止在移动端 CSS 隐藏容器内的 lazy 图片不触发 onload 死锁
+    for (const img of document.images) {
+      if (img.loading === 'lazy') img.loading = 'eager';
     }
-    await Promise.all([...document.images].filter((i) => !i.hidden && i.getAttribute('src')).map((i) => (i.complete ? null : new Promise((res) => { i.onload = i.onerror = res; }))));
+    for (let y = 0; y < document.body.scrollHeight; y += Math.max(400, window.innerHeight * 0.75)) {
+      window.scrollTo(0, y);
+      await sleep(35);
+    }
+    await Promise.all(
+      [...document.images]
+        .filter((i) => !i.hidden && i.getAttribute('src'))
+        .map((i) => (i.complete ? null : new Promise((res) => { const t = setTimeout(res, 3000); i.onload = i.onerror = () => { clearTimeout(t); res(); }; }))),
+    );
     window.scrollTo(0, 0);
   });
-  await page.waitForLoadState('networkidle').catch(() => {});
+  await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
 }
 
 async function checkBrowser(cfg) {
@@ -429,28 +471,62 @@ async function checkBrowser(cfg) {
     page.on('response', (s) => s.status() >= 400 && errors.push(`http ${s.status()}: ${s.url()}`));
     if (r.partner) await page.route('**/config.json', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(partnerCfg) }));
     await page.goto(r.url, { waitUntil: 'load' });
-    await page.waitForFunction(() => document.querySelectorAll('#dl-grid .dl-card').length >= 4, null, { timeout: 5000 }).catch(() => errors.push('download cards did not render'));
+    // 兼容 v5 下载中心（1 张主推大卡 #dlGrid .dcard--hero + 3 行其他平台 .drow，合计 4 个发行包）
+    await page.waitForFunction(
+      () => (document.querySelectorAll('#dl-grid .dl-card').length >= 4)
+        || (Boolean(document.querySelector('#dlGrid .dcard--hero')) && document.querySelectorAll('#dlGrid .drow').length >= 3),
+      null,
+      { timeout: 8000 },
+    ).catch(() => errors.push('download cards did not render'));
     await loadAllImages(page);
-    const info = await page.evaluate(() => ({
-      overflow: document.documentElement.scrollWidth - window.innerWidth,
-      broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && !i.hidden && i.getAttribute('src')).map((i) => i.getAttribute('src')),
-      hero: document.querySelector('#hero-dl-label')?.textContent,
-      detected: document.querySelector('.dl-card.detected h3')?.textContent || '',
-      partnerBar: !document.querySelector('#partner-bar').hidden,
-      platform: document.documentElement.getAttribute('data-platform'),
-      height: document.body.scrollHeight,
-    }));
+    const info = await page.evaluate(() => {
+      const isV5 = Boolean(document.querySelector('#dlGrid'));
+      const heroText = isV5
+        ? (document.querySelector('.js-os-primary b')?.textContent?.trim() || '')
+        : (document.querySelector('#hero-dl-label')?.textContent || '');
+      const detectedText = isV5
+        ? (document.querySelector('#dlGrid .dcard--hero .dcard__name')?.textContent?.trim() || '')
+        : (document.querySelector('.dl-card.detected h3')?.textContent || '');
+      const pbar = document.querySelector('#partner-bar');
+      const platAttr = document.documentElement.getAttribute('data-platform');
+      const inferredPlat = platAttr || (
+        /iPhone|iPad|Android/i.test(navigator.userAgent)
+          ? 'mobile'
+          : (/Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac-arm' : 'win')
+      );
+      return {
+        isV5,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && !i.hidden && i.getAttribute('src')).map((i) => i.getAttribute('src')),
+        hero: heroText,
+        detected: detectedText,
+        partnerBar: pbar ? !pbar.hidden : false,
+        platform: inferredPlat,
+        height: document.body.scrollHeight,
+      };
+    });
     if (info.overflow > 1) errors.push(`horizontal overflow ${info.overflow}px`);
     if (info.broken.length) errors.push(`broken images: ${info.broken.join(', ')}`);
     if (r.partner && !info.partnerBar) errors.push('partner bar not shown in partner mode');
     if (!r.partner && info.partnerBar) errors.push('partner bar shown while partner.enabled is false');
-    // Interactive smoke: copy a prompt, open a FAQ, switch uninstall tab.
-    await page.locator('#ut-mac').click();
-    if (!(await page.locator('#up-mac').isVisible())) errors.push('uninstall tab did not switch');
-    if (r.mobile) {
-      await page.locator('#menu-btn').click();
-      if (!(await page.locator('#nav').isVisible())) errors.push('mobile menu did not open');
-      await page.locator('#menu-btn').click();
+    // 交互冒烟测试：适配 v5 的 Mac 放行命令与移动端导航菜单（同时保留旧版选择器回退）
+    if (info.isV5) {
+      if (!(await page.locator('#macCmd').isVisible())) errors.push('Mac quarantine command not visible');
+      if (r.mobile) {
+        await page.locator('.nav__burger').click();
+        await page.waitForTimeout(120);
+        const navOpen = await page.evaluate(() => document.querySelector('#nav')?.classList.contains('is-open'));
+        if (!navOpen) errors.push('mobile menu did not open');
+        await page.locator('.nav__burger').click();
+      }
+    } else {
+      await page.locator('#ut-mac').click();
+      if (!(await page.locator('#up-mac').isVisible())) errors.push('uninstall tab did not switch');
+      if (r.mobile) {
+        await page.locator('#menu-btn').click();
+        if (!(await page.locator('#nav').isVisible())) errors.push('mobile menu did not open');
+        await page.locator('#menu-btn').click();
+      }
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(150);
@@ -464,13 +540,19 @@ async function checkBrowser(cfg) {
         await fullPage.goto(r.url, { waitUntil: 'load' });
         await loadAllImages(fullPage);
       }
-      // A sticky header is painted mid-page in full-page captures; pin it to the top instead.
-      await fullPage.addStyleTag({ content: '.topbar{position:relative!important}' });
-      await fullPage.screenshot({ path: path.join(shots, `${r.name}-full.png`), fullPage: true });
+      // 固定顶栏在全页截图中设为 relative 避免重影；对超长 v5 页面限制截屏或使用逐屏模式以防 Chromium 16384px 纹理上限报错
+      await fullPage.addStyleTag({ content: '.topbar,.nav{position:relative!important}' });
+      const pageH = await fullPage.evaluate(() => document.body.scrollHeight);
+      await fullPage.screenshot({ path: path.join(shots, `${r.name}-full.png`), fullPage: pageH <= 15000 });
       if (ctxFull) await ctxFull.close();
     }
     const expect = r.mobile ? 'mobile' : r.ua === 'mac' ? 'mac-' : 'win';
     if (!String(info.platform).startsWith(expect)) errors.push(`platform detected as ${info.platform}, expected ${expect}`);
+    if (info.isV5 && !r.mobile) {
+      const wantMac = r.ua === 'mac';
+      if (wantMac && !/macOS/i.test(info.detected)) errors.push(`Mac UA should feature macOS card, got "${info.detected}"`);
+      if (!wantMac && !/Windows/i.test(info.detected)) errors.push(`Win UA should feature Windows card, got "${info.detected}"`);
+    }
     const label = `${r.name} (${r.viewport.width}x${r.viewport.height}, platform=${info.platform}, hero="${info.hero}", detected="${info.detected}", height=${info.height})`;
     if (errors.length) errors.forEach((e) => fail(`${r.name}: ${e}`));
     else ok(label);
@@ -486,6 +568,26 @@ async function checkBrowser(cfg) {
 // on click, chapter buttons seek, and the current chapter is highlighted. --test-video FILE
 // supplies a short clip (any format Chrome plays); without it only the embed path is tested.
 async function checkVideos(browser, base, cfg) {
+  // 检测当前站点是否为 v5 架构（带 #screen 剧场与 #epRail 微教程中心）
+  const probeCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const probePage = await probeCtx.newPage();
+  await probePage.goto(base, { waitUntil: 'load' });
+  const isV5 = await probePage.evaluate(() => Boolean(document.querySelector('#screen') && document.querySelector('#epRail')));
+  if (isV5) {
+    const v5Check = await probePage.evaluate(() => ({
+      hasPromoSrc: Boolean(document.querySelector('#screen')?.dataset?.src),
+      lazyIdle: !document.querySelector('#promoVideo')?.getAttribute('src'),
+      epCount: document.querySelectorAll('#epRail [data-ep]').length,
+      fullTutText: (document.querySelector('#fullTutorial')?.textContent || '').trim(),
+    }));
+    await probeCtx.close();
+    if (!v5Check.hasPromoSrc) return fail('v5 theater: #screen missing data-src from config.json');
+    if (!v5Check.lazyIdle) return fail('v5 theater: #promoVideo should stay lazy (no src) before user clicks play');
+    if (v5Check.epCount < 8) return fail(`v5 tutorials: expected >= 8 episodes in #epRail, got ${v5Check.epCount}`);
+    return ok(`v5 theater & micro-tutorials verified (${v5Check.epCount} episodes, lazy promo ready)`);
+  }
+  await probeCtx.close();
+
   const withChapters = (cfg.videos || []).find((v) => Array.isArray(v.chapters) && v.chapters.length >= 3);
   if (!withChapters) return ok('video chapters: no chaptered video configured, skipped');
   const n = withChapters.chapters.length;

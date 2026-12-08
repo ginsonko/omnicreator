@@ -14,7 +14,7 @@
     "channel": "内测版",
     "date": "2026-12-08",
     "release_page": "https://github.com/ginsonko/omnicreator/releases/tag/v0.7.9",
-    "mirror_note": "",
+    "mirror_note": "gh-proxy.org 国内加速直链",
     "assets": {
       "win_setup": {
         "label": "Windows 安装版",
@@ -23,7 +23,7 @@
         "arch": "x64",
         "file": "OmniCreator-Neutral-0.7.9-Setup.exe",
         "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-Setup.exe",
-        "mirror": "",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-Setup.exe",
         "size": "754.9 MB",
         "bytes": 791599596,
         "sha256": "79c50abcce3b9161020c71fd6b37d9a64e9b56f925bae02cdc5acff64230eb8d"
@@ -35,7 +35,7 @@
         "arch": "x64",
         "file": "OmniCreator-Neutral-0.7.9-Portable.exe",
         "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-Portable.exe",
-        "mirror": "",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-Portable.exe",
         "size": "625.7 MB",
         "bytes": 656053465,
         "sha256": "61e8a25d995944836242e0b5f851bcca3c9ef9a8a6d8de299eaecafa059e5f5f"
@@ -47,7 +47,7 @@
         "arch": "arm64",
         "file": "OmniCreator-Neutral-0.7.9-mac-arm64.dmg",
         "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-mac-arm64.dmg",
-        "mirror": "",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-mac-arm64.dmg",
         "size": "679.0 MB",
         "bytes": 712017062,
         "sha256": "02521869466c7cba4686537e8b869e49ed14d6846380880456b2f5b5f316623c"
@@ -59,7 +59,7 @@
         "arch": "x64",
         "file": "OmniCreator-Neutral-0.7.9-mac-x64.dmg",
         "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-mac-x64.dmg",
-        "mirror": "",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-mac-x64.dmg",
         "size": "644.3 MB",
         "bytes": 675629775,
         "sha256": "a3c9b8fef9734b3f0b1843d713d48c5ecc09c7de6b7ee468b36350eed8419eea"
@@ -140,13 +140,20 @@
     },
     {
       "id": "promo",
-      "title": "宣传片",
-      "desc": "80 秒看懂万能创作终端能做什么：一句话出图、出视频、剪成片，接任何兼容 OpenAI 的站点。手机竖着看会自动播放竖屏版。",
-      "duration": "1 分 20 秒",
-      "poster": "assets/img/promo-neutral-landscape-8f26a002.jpg",
-      "url": "https://github.com/ginsonko/omnicreator/releases/download/media/promo-neutral-landscape-8f26a002.mp4",
-      "url_portrait": "https://github.com/ginsonko/omnicreator/releases/download/media/promo-neutral-portrait-c0693040.mp4",
-      "poster_portrait": "assets/img/promo-neutral-portrait-c0693040.jpg",
+      "title": "万能创作终端",
+      "title_en": "OmniCreator",
+      "desc": "一句话调度 20+ 智能体内核、7 位专职总监与 300+ 本地免扣费工具，从创作到全链路自动化实机呈现。",
+      "desc_en": "Command 20+ agent engines, 7 directors and 300+ free local tools in one sentence — real output end to end.",
+      "interview_note": "案例根据真实用户访谈改编，画面与人声为演绎",
+      "interview_note_en": "Based on real user interviews; scenes and voices are dramatized.",
+      "duration": "2 分 22 秒",
+      "duration_en": "2:22",
+      "poster": "media/promo-v71-poster.webp",
+      "poster_en": "media/promo-v71-poster.webp",
+      "url": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/media/promo-v71-1080p.mp4",
+      "url_720p": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/media/promo-v71-720p.mp4",
+      "url_en": "",
+      "url_en_720p": "",
       "embed": ""
     }
   ],
@@ -165,5 +172,27 @@
     "contact": "",
     "one_click_import": false,
     "notice": ""
+  },
+  "pan": {
+    "quark": {
+      "url": "https://pan.quark.cn/s/28b9ed90a6c8",
+      "code": ""
+    },
+    "baidu": {
+      "url": "https://pan.baidu.com/s/1LmlhTxxeZ_vpyTBUrknMWg?pwd=OMNI",
+      "code": "OMNI"
+    }
+  },
+  "media": {
+    "_note": "全部 .mp4 托管于 ginsonko/omnicreator 的 media Release 外链，保持站点仓库与合作方 zip 轻巧。",
+    "base": "",
+    "map": {
+      "media/commercial-apex-60fps.mp4": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/media/commercial-apex-60fps.mp4",
+      "media/cyber-girl-rig.mp4": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/media/cyber-girl-rig.mp4",
+      "media/manju-tortoise-climax.mp4": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/media/manju-tortoise-climax.mp4",
+      "media/promo-v71-1080p.mp4": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/media/promo-v71-1080p.mp4",
+      "media/promo-v71-720p.mp4": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/media/promo-v71-720p.mp4",
+      "media/super-collection.mp4": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/media/super-collection.mp4"
+    }
   }
 }

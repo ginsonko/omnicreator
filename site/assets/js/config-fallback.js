@@ -25,7 +25,7 @@ window.__OC_CONFIG_FALLBACK__ = {
         "arch": "x64",
         "file": "OmniCreator-Neutral-0.7.10-Setup.exe",
         "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.10/OmniCreator-Neutral-0.7.10-Setup.exe",
-        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-Setup.exe",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.10/OmniCreator-Neutral-0.7.10-Setup.exe",
         "size": "755.6 MB",
         "bytes": 792288897,
         "sha256": "0cb841283756d9127c3cb08b4a5e60e96b94391772faa46a677b8b704c9a6284"
@@ -37,7 +37,7 @@ window.__OC_CONFIG_FALLBACK__ = {
         "arch": "x64",
         "file": "OmniCreator-Neutral-0.7.10-Portable.exe",
         "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.10/OmniCreator-Neutral-0.7.10-Portable.exe",
-        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-Portable.exe",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.10/OmniCreator-Neutral-0.7.10-Portable.exe",
         "size": "626.0 MB",
         "bytes": 656456224,
         "sha256": "f2a36e9c6d62d775ad6219c2f7fadf7358247c2dffbd074fc880b555a7bb9ec6"
@@ -49,7 +49,7 @@ window.__OC_CONFIG_FALLBACK__ = {
         "arch": "arm64",
         "file": "OmniCreator-Neutral-0.7.10-mac-arm64.dmg",
         "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.10/OmniCreator-Neutral-0.7.10-mac-arm64.dmg",
-        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-mac-arm64.dmg",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.10/OmniCreator-Neutral-0.7.10-mac-arm64.dmg",
         "size": "679.2 MB",
         "bytes": 712175946,
         "sha256": "4268cf3c62dcd15d46f0f7b1d1ab67a6a47eed282c5b8dd38181cab7bce2519e"
@@ -61,7 +61,7 @@ window.__OC_CONFIG_FALLBACK__ = {
         "arch": "x64",
         "file": "OmniCreator-Neutral-0.7.10-mac-x64.dmg",
         "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.7.10/OmniCreator-Neutral-0.7.10-mac-x64.dmg",
-        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.9/OmniCreator-Neutral-0.7.9-mac-x64.dmg",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.7.10/OmniCreator-Neutral-0.7.10-mac-x64.dmg",
         "size": "644.4 MB",
         "bytes": 675753403,
         "sha256": "bac26b3f046a50aad98369930cc0bd0061cf457277abd31adfe5eb0699174fe0"

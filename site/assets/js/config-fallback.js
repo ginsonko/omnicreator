@@ -12,10 +12,10 @@ window.__OC_CONFIG_FALLBACK__ = {
     "manual_smart": "https://github.com/ginsonko/omnicreator/blob/main/docs/%E7%AC%AC%E4%B8%89%E6%96%B9%E6%99%BA%E8%83%BD%E8%B7%AF%E7%94%B1%E7%AB%99%E7%82%B9%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C.md"
   },
   "release": {
-    "version": "0.8.6",
+    "version": "0.8.7",
     "channel": "内测版",
-    "date": "2026-12-31",
-    "release_page": "https://github.com/ginsonko/omnicreator/releases/tag/v0.8.6",
+    "date": "2027-01-01",
+    "release_page": "https://github.com/ginsonko/omnicreator/releases/tag/v0.8.7",
     "mirror_note": "gh-proxy.org 国内加速直链",
     "assets": {
       "win_setup": {
@@ -23,48 +23,48 @@ window.__OC_CONFIG_FALLBACK__ = {
         "note": "推荐。桌面快捷方式与开始菜单，网站「一键导入」可直接唤起软件，有新版本时在软件里点「立即更新」即可。",
         "os": "windows",
         "arch": "x64",
-        "file": "OmniCreator-Neutral-0.8.6-Setup.exe",
-        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.8.6/OmniCreator-Neutral-0.8.6-Setup.exe",
-        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.8.6/OmniCreator-Neutral-0.8.6-Setup.exe",
-        "size": "765.2 MB",
-        "bytes": 802383927,
-        "sha256": "cd7dd1a12eec048188c6d389609463f4eff56d267319c0e4785a376c2346f053"
+        "file": "OmniCreator-Neutral-0.8.7-Setup.exe",
+        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.8.7/OmniCreator-Neutral-0.8.7-Setup.exe",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.8.7/OmniCreator-Neutral-0.8.7-Setup.exe",
+        "size": "765.3 MB",
+        "bytes": 802491024,
+        "sha256": "122f634af4da15b81bb3b39ac6ef9a5c5d936548b71e668bedf86cb62f4419b6"
       },
       "win_portable": {
         "label": "Windows 免安装版",
         "note": "不想安装时用。放在任意文件夹或 U 盘，双击即用；第一次启动要先解压，会稍慢。",
         "os": "windows",
         "arch": "x64",
-        "file": "OmniCreator-Neutral-0.8.6-Portable.exe",
-        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.8.6/OmniCreator-Neutral-0.8.6-Portable.exe",
-        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.8.6/OmniCreator-Neutral-0.8.6-Portable.exe",
-        "size": "627.8 MB",
-        "bytes": 658308699,
-        "sha256": "b4522cb1ca92f3f57a31be2434ceea993a0f2d4c1f9405b10da7c5cbe086baab"
+        "file": "OmniCreator-Neutral-0.8.7-Portable.exe",
+        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.8.7/OmniCreator-Neutral-0.8.7-Portable.exe",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.8.7/OmniCreator-Neutral-0.8.7-Portable.exe",
+        "size": "627.9 MB",
+        "bytes": 658370082,
+        "sha256": "1cc78dc3006ea957ea754af0afddf22a753fbb7bbbf9efb749fa6cbdd8c00dd7"
       },
       "mac_arm64": {
         "label": "macOS Apple 芯片版",
         "note": "M1 / M2 / M3 / M4 等 Apple 芯片的 Mac，需要 macOS 13 及以上。第一次打开要手动放行，见下方「Mac 首次打开」。",
         "os": "mac",
         "arch": "arm64",
-        "file": "OmniCreator-Neutral-0.8.6-mac-arm64.dmg",
-        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.8.6/OmniCreator-Neutral-0.8.6-mac-arm64.dmg",
-        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.8.6/OmniCreator-Neutral-0.8.6-mac-arm64.dmg",
-        "size": "682.7 MB",
-        "bytes": 715871506,
-        "sha256": "5d8f00e46809e80854cd657701a29425c296eec7782250d4246686f7ab6939b6"
+        "file": "OmniCreator-Neutral-0.8.7-mac-arm64.dmg",
+        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.8.7/OmniCreator-Neutral-0.8.7-mac-arm64.dmg",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.8.7/OmniCreator-Neutral-0.8.7-mac-arm64.dmg",
+        "size": "682.8 MB",
+        "bytes": 715916490,
+        "sha256": "c335d7165c332be60806eebc86f18ff259a5d450451086b37ce8f4cde3c780a3"
       },
       "mac_x64": {
         "label": "macOS Intel 版",
         "note": "使用 Intel 处理器的 Mac，需要 macOS 13 及以上。第一次打开要手动放行，见下方「Mac 首次打开」。",
         "os": "mac",
         "arch": "x64",
-        "file": "OmniCreator-Neutral-0.8.6-mac-x64.dmg",
-        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.8.6/OmniCreator-Neutral-0.8.6-mac-x64.dmg",
-        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.8.6/OmniCreator-Neutral-0.8.6-mac-x64.dmg",
-        "size": "648.0 MB",
-        "bytes": 679435207,
-        "sha256": "7122600ff21b9f6f1e8b8977ee73677560bb132aa7a50c95941ca8e9eb704559"
+        "file": "OmniCreator-Neutral-0.8.7-mac-x64.dmg",
+        "url": "https://github.com/ginsonko/omnicreator/releases/download/v0.8.7/OmniCreator-Neutral-0.8.7-mac-x64.dmg",
+        "mirror": "https://gh-proxy.org/https://github.com/ginsonko/omnicreator/releases/download/v0.8.7/OmniCreator-Neutral-0.8.7-mac-x64.dmg",
+        "size": "648.1 MB",
+        "bytes": 679596874,
+        "sha256": "bf137d2470e21ec29193acf0d087db070aca907f9effb9fe86a56d78a170d0d1"
       }
     }
   },
